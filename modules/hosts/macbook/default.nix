@@ -1,6 +1,13 @@
-# La machine : la liste des fonctionnalités qu'elle active, et ce qui lui est propre.
+# Mac Apple Silicon (NixOS via Asahi)
 { config, inputs, ... }:
 
+let
+  inherit (config.my) username;
+
+  # Échelle de l'écran intégré : 1.75 = taille par défaut de macOS sur un
+  # MacBook Air 13" (1.5 = plus de place, 2 = plus gros)
+  scale = "1.75";
+in
 {
   flake.nixosConfigurations.macbook = inputs.nixpkgs.lib.nixosSystem {
     modules = with config.flake.modules.nixos; [
@@ -33,6 +40,24 @@
 
         system.stateVersion = "26.05"; # Ne pas modifier : voir `man configuration.nix`
       }
+
+      # Mise à l'échelle de l'écran intégré, appliquée à l'ouverture de session
+      # (une fois, puis à chaque changement de `scale`)
+      (
+        { pkgs, ... }:
+        {
+          home-manager.users.${username}.programs.plasma.startup.startupScript.ecran-integre.text =
+            let
+              kscreen-doctor = "${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor";
+              jq = "${pkgs.jq}/bin/jq";
+            in
+            ''
+              ecran=$(${kscreen-doctor} -j | ${jq} -r '.outputs[] | select(.name | startswith("eDP")) | .name' | head -n1)
+              [ -n "$ecran" ] || ecran=$(${kscreen-doctor} -j | ${jq} -r '.outputs[0].name')
+              ${kscreen-doctor} "output.$ecran.scale.${scale}"
+            '';
+        }
+      )
     ];
   };
 }
