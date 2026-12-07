@@ -22,6 +22,7 @@
     };
 
     esp-dev.url = "github:mirrexagon/nixpkgs-esp-dev";
+    apple-silicon.url = "github:nix-community/nixos-apple-silicon";
   };
 
   # Chaque fichier .nix de ./modules est un module flake-parts, importé

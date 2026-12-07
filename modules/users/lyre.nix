@@ -1,5 +1,5 @@
-{ config, ... }:
 
+{ config, ... }:
 let
   inherit (config.my) username;
   homeModules = config.flake.modules.homeManager;
@@ -23,9 +23,12 @@ in
 
   # Environnement personnel
   flake.modules.homeManager.lyre =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
+    let
+      avalaible = lib.meta.availableOn pkgs.stdenv.hostPlatform;
+    in
     {
-      home.packages = with pkgs; [
+      home.packages = lib.filter avalaible (with pkgs; [
         # Bureau
         kdePackages.kate
         kdePackages.plasma-browser-integration
@@ -37,7 +40,7 @@ in
         vscode
         python3
         platformio
-      ];
+      ]);
 
       programs.git = {
         enable = true;

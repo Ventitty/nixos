@@ -6,7 +6,7 @@ let
 in
 {
   flake.modules.nixos.embedded =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
         # Toolchain et debug
@@ -16,7 +16,7 @@ in
         picocom
       ];
 
-      hardware.saleae-logic.enable = true;
+      hardware.saleae-logic.enable = lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.saleae-logic-2;
 
       # Accès aux sondes sans root
       services.udev.packages = with pkgs; [
