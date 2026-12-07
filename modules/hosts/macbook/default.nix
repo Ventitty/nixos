@@ -38,6 +38,10 @@ in
       {
         networking.hostName = "macbook";
 
+        # Utiliser aussi la bande de l'écran autour de l'encoche (2560x1664 au
+        # lieu de 2560x1600). Ancien nom, avant le noyau 6.18 : apple_dcp.show_notch
+        boot.kernelParams = [ "appledrm.show_notch=1" ];
+
         system.stateVersion = "26.05"; # Ne pas modifier : voir `man configuration.nix`
       }
 
