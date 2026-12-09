@@ -18,7 +18,7 @@ in
       network
       nix
       sound
-      power
+      tlp
 
       # Bureau
       kde
