@@ -18,6 +18,7 @@ in
       network
       nix
       sound
+      power
 
       # Bureau
       kde
