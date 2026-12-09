@@ -57,6 +57,8 @@ in
         panels = [
           {
             location = "bottom";
+            floating = true;
+
             widgets = [
               { kickoff.icon = "${builtins.path { path = ../../contents/icon1.png; name = "icon1.png"; }}"; }
               {
