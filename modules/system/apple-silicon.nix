@@ -30,5 +30,10 @@ in
     # sinon les deux se disputent la carte au démarrage
     # (« Unexpected connection related event -- is another supplicant running? »)
     networking.networkmanager.settings.device."wifi.iwd.autoconnect" = false;
+
+    services.logind.settings.Login = {
+      HandleLidSwitch = "suspend";
+      HandleLidSwitchExternalPower = "suspend";
+    };
   };
 }
